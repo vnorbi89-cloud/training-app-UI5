@@ -1,0 +1,39 @@
+<mvc:View controllerName="com.training.app.trainingapp.controller.training-app"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="mainPage" title="{i18n>title}">
+
+
+            <content>
+
+                <VBox id="vBox" class="sapUiSmallMargin">
+                    
+                    <Text id="textHello" text="Hello UI5 👋" />
+
+                    <Input id="inputName" placeholder="Enter name" />
+
+                    <Button id="buttonAdd" text="Add" press="onAdd" />
+
+                    <List id="listItems" items="{/items}">
+                        
+                        <CustomListItem id="listItem" type="Active" press="onItemPress">
+                                <HBox id="hBox" justifyContent="SpaceBetween">
+                                    <Text id="textName" text="{name}" />
+
+                                    <Button 
+                                        id="buttonDelete"
+                                        text="Delete"
+                                        type="Negative"
+                                        press="onDelete" />
+
+                                </HBox>
+                            </CustomListItem>
+
+                    </List>
+
+                </VBox>
+
+            </content>
+
+    </Page>
+</mvc:View>
