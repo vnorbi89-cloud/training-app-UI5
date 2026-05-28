@@ -36,32 +36,49 @@ sap.ui.define([
             oInput.setValue("");
         },
         
-        onDelete: function (oEvent) {
-            const oButton = oEvent.getSource();
+        onDelete: function (oEvent) {           
 
-            // Get the list item (row)
-            const oItem = oButton.getParent().getParent();
-
-            // Get binding context
-            const oContext = oItem.getBindingContext();
-
-            // Get index in model
-            const sPath = oContext.getPath(); // e.g. "/items/2"
-            const iIndex = parseInt(sPath.split("/").pop());
-
-            // Get model data
+            const oContext = oEvent.getSource().getBindingContext();
             const oModel = this.getView().getModel();
+
             const aItems = oModel.getProperty("/items");
 
-            // Remove item
+            const oItemToDelete = oContext.getObject();
+
+            const iIndex = aItems.indexOf(oItemToDelete);
+
             aItems.splice(iIndex, 1);
 
-            // Update model
             oModel.setProperty("/items", aItems);
 
-            console.log("Deleted index:", iIndex);
-        }
+        },
+        
+        onEdit: function (oEvent) {
+            const oContext = oEvent.getSource().getBindingContext();
+            const oObject = oContext.getObject();
 
+            const sNewValue = prompt("Edit name:", oObject.name);
+
+            if (sNewValue !== null) {
+                oObject.name = sNewValue;
+
+                this.getView().getModel().refresh();
+            }
+        },
+
+        onFetch: async function (oEvent) {
+            sap.ui.core.BusyIndicator.show(0);
+            const url = "./facts/random";
+            try {
+            const response = await fetch(url);
+            const data = await response.json();
+                sap.ui.core.BusyIndicator.hide();
+                alert(data.text);
+            } catch (error) {
+                console.error("Error:", error);
+            }
+
+        }
 
     });
 });

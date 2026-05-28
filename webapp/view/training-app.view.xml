@@ -2,38 +2,33 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
     <Page id="mainPage" title="{i18n>title}">
-
-
-            <content>
-
-                <VBox id="vBox" class="sapUiSmallMargin">
-                    
-                    <Text id="textHello" text="Hello UI5 👋" />
-
-                    <Input id="inputName" placeholder="Enter name" />
-
+        <content>
+            <VBox id="vBox" class="sapUiSmallMargin">                    
+                <Text id="textHello" text="Hello UI5 👋" />
+                <Input id="inputName" placeholder="Enter name" />                
+                <HBox id="hBoxButton">           
                     <Button id="buttonAdd" text="Add" press="onAdd" />
-
-                    <List id="listItems" items="{/items}">
-                        
-                        <CustomListItem id="listItem" type="Active" press="onItemPress">
-                                <HBox id="hBox" justifyContent="SpaceBetween">
-                                    <Text id="textName" text="{name}" />
-
-                                    <Button 
-                                        id="buttonDelete"
-                                        text="Delete"
-                                        type="Negative"
-                                        press="onDelete" />
-
-                                </HBox>
-                            </CustomListItem>
-
-                    </List>
-
-                </VBox>
-
-            </content>
+                    <Button id="buttonFetch" text="Fetch" press="onFetch" />
+                </HBox>
+                <List id="listItems" items="{/items}">                        
+                    <CustomListItem id="listItem" type="Active" press="onItemPress">
+                        <HBox id="hBox" justifyContent="SpaceBetween">                                   
+                            <Text id="textName" text="{name}" />
+                            <HBox id="buttonBox">
+                                <Button 
+                                    id="buttonEdit"
+                                    text="Edit"
+                                    press="onEdit" />
+                                <Button 
+                                    id="buttonDelete"
+                                    text="Delete"
+                                    press="onDelete" />
+                            </HBox>
+                        </HBox>
+                    </CustomListItem>
+                </List>
+            </VBox>
+        </content>
 
     </Page>
 </mvc:View>
