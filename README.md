@@ -1,35 +1,41 @@
-## Application Details
-|               |
-| ------------- |
-|**Generation Date and Time**<br>Thu May 28 2026 06:47:47 GMT+0000 (Coordinated Universal Time)|
-|**App Generator**<br>SAP Fiori Application Generator|
-|**App Generator Version**<br>1.25.0|
-|**Generation Platform**<br>SAP Business Application Studio|
-|**Template Used**<br>Basic|
-|**Service Type**<br>None|
-|**Service URL**<br>N/A|
-|**Module Name**<br>training-app|
-|**Application Title**<br>Training app|
-|**Namespace**<br>com.training.app|
-|**UI5 Theme**<br>sap_horizon|
-|**UI5 Version**<br>1.148.1|
-|**Enable TypeScript**<br>False|
-|**Add Eslint configuration**<br>True, see https://www.npmjs.com/package/@sap-ux/eslint-plugin-fiori-tools#rules for the eslint rules.|
+## test external services(BTP destinations) locally
 
-## training-app
+1. update ui5.yaml, add customMiddleware:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be 
+        backend:
+          - path: /facts
+            destination: FACTS
+      
+2. add destination Additional Properties
+    WebIDEEnabled = true
+    HTML5.DynamicDestination = true
+   
+3. use 'npm start'
+    "start": "ui5 serve --port 8080 -o index.html",
+    "startlocally": "ui5 serve --config ui5.yaml -o index.html"
 
-An SAP Fiori application.
 
-### Starting the generated app
+## simple FETCH
+try {
+    const payload = {};
+    const response = await fetch(`/...`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+    if (!response.ok) {
+        console.log("error response", data);
+        return;
+    }
+    console.log(data);
 
--   This app has been generated using the SAP Fiori tools - App Generator, as part of the SAP Fiori tools suite.  To launch the generated application, run the following from the generated application root folder:
-
-```
-    npm start
-```
-
-#### Pre-requisites:
-
-1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
+} catch (error) {
+    console.log(error);
+}
 
 
