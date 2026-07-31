@@ -8,6 +8,7 @@
         ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be 
         backend:
           - path: /facts
+            pathReplace: /
             destination: FACTS
       
 2. add destination Additional Properties
