@@ -23,7 +23,7 @@
 ## simple FETCH
 try {
     const payload = {};
-    const response = await fetch(`/...`, {
+    const response = await fetch(`./...`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload)
